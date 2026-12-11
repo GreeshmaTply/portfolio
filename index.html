@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greeshma Talampally — Portfolio</title>
+  <meta name="description"
+    content="Personal portfolio of Greeshma Talampally, B.Tech CSE Graduate, AI & Software Developer." />
+
+  <!-- Google Fonts: Outfit & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Outfit:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', '"DM Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'Outfit', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#07070c',
+            cream: '#efe6d5',
+            silver: '#cbd5e1',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. BASE CANVAS & TYPOGRAPHY
+       ========================================================================== */
+    :root {
+      --canvas-bg: #07070c;
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-bg-hover: rgba(255, 255, 255, 0.09);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-specular: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    html {
+      background-color: var(--canvas-bg);
+      color: #f8fafc;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      scroll-padding-top: 104px;
+    }
+
+    body {
+      background-color: var(--canvas-bg);
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-display {
+      font-family: 'Outfit', 'DM Sans', system-ui, sans-serif;
+      letter-spacing: -0.015em;
+    }
+
+    /* ==========================================================================
+       2. AMBIENT LIQUID GRADIENT BLOBS (Silver & Light Cream Refraction)
+       ========================================================================== */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 0%, rgba(239, 230, 213, 0.08), transparent 60%), #07070c;
+    }
+
+    .liquid-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      opacity: 0.48;
+      will-change: transform;
+      mix-blend-mode: screen;
+    }
+
+    .blob-mist {
+      width: 520px;
+      height: 520px;
+      top: -10%;
+      left: -8%;
+      background: radial-gradient(circle at 35% 35%, rgba(203, 213, 225, 0.65), rgba(148, 163, 184, 0.14) 70%);
+      animation: floatBlob1 26s ease-in-out infinite alternate;
+    }
+
+    .blob-silver {
+      width: 600px;
+      height: 600px;
+      top: 18%;
+      right: -10%;
+      background: radial-gradient(circle at 40% 40%, rgba(226, 232, 240, 0.62), rgba(148, 163, 184, 0.12) 70%);
+      animation: floatBlob2 32s ease-in-out infinite alternate;
+    }
+
+    .blob-cream {
+      width: 480px;
+      height: 480px;
+      bottom: 8%;
+      left: 12%;
+      background: radial-gradient(circle at 50% 50%, rgba(245, 236, 220, 0.6), rgba(214, 198, 172, 0.12) 70%);
+      animation: floatBlob3 29s ease-in-out infinite alternate;
+    }
+
+    .blob-champagne {
+      width: 540px;
+      height: 540px;
+      bottom: -14%;
+      right: 16%;
+      background: radial-gradient(circle at 45% 45%, rgba(235, 225, 208, 0.56), rgba(190, 182, 170, 0.12) 70%);
+      animation: floatBlob4 34s ease-in-out infinite alternate;
+    }
+
+    /* Subtle noise film for authentic frosted glass texture */
+    .ambient-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    @keyframes floatBlob1 {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(110px, 80px, 0) scale(1.12);
+      }
+
+      100% {
+        transform: translate3d(40px, 160px, 0) scale(0.95);
+      }
+    }
+
+    @keyframes floatBlob2 {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(-120px, 90px, 0) scale(1.08);
+      }
+
+      100% {
+        transform: translate3d(-60px, -70px, 0) scale(0.92);
+      }
+    }
+
+    @keyframes floatBlob3 {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(90px, -100px, 0) scale(1.14);
+      }
+
+      100% {
+        transform: translate3d(-50px, -40px, 0) scale(0.96);
+      }
+    }
+
+    @keyframes floatBlob4 {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      50% {
+        transform: translate3d(-90px, -90px, 0) scale(1.1);
+      }
+
+      100% {
+        transform: translate3d(70px, -30px, 0) scale(0.94);
+      }
+    }
+
+    /* ==========================================================================
+       3. APPLE-INSPIRED "LIQUID GLASS" SURFACES & INTERACTIVE SPECULAR LIGHT
+       ========================================================================== */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--glass-specular), inset 0 -1px 1px rgba(255, 255, 255, 0.05), var(--glass-shadow);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    /* Subtle diagonal liquid rim refraction */
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg,
+          rgba(255, 255, 255, 0.28) 0%,
+          rgba(255, 255, 255, 0.04) 45%,
+          rgba(255, 255, 255, 0.02) 70%,
+          rgba(255, 255, 255, 0.14) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Interactive mouse-tracking radial spotlight glare on cards */
+    .glass-spotlight {
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .glass-spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(480px circle at var(--mouse-x) var(--mouse-y),
+          rgba(255, 255, 255, 0.14),
+          rgba(255, 255, 255, 0.04) 35%,
+          transparent 70%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .glass-spotlight:hover::after {
+      opacity: 1;
+    }
+
+    .glass-spotlight:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.075);
+    }
+
+    /* Ensure inner content sits above the spotlight & rim masks */
+    .liquid-glass>* {
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Glass Navbar & Modal overrides */
+    .liquid-nav {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Glass Buttons & Pills with Click Bounce */
+    .glass-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .glass-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 14px 32px rgba(0, 0, 0, 0.36);
+    }
+
+    .glass-btn:active,
+    .nav-link:active,
+    .mobile-nav-link:active,
+    .skill-pill:active {
+      transform: scale(0.93);
+    }
+
+    @keyframes buttonBounce {
+      0% {
+        transform: scale(1);
+      }
+
+      30% {
+        transform: scale(0.92);
+      }
+
+      65% {
+        transform: scale(1.06) translateY(-1px);
+      }
+
+      85% {
+        transform: scale(0.985);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .is-bouncing {
+      animation: buttonBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .glass-btn-primary {
+      background: linear-gradient(135deg, rgba(245, 237, 224, 0.18), rgba(203, 213, 225, 0.08));
+      border-color: rgba(245, 237, 224, 0.26);
+    }
+
+    .glass-btn-primary:hover {
+      background: linear-gradient(135deg, rgba(245, 237, 224, 0.26), rgba(203, 213, 225, 0.14));
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 12px 32px rgba(239, 230, 213, 0.2);
+    }
+
+    /* Skill Pills with subtle silver/cream hover glow */
+    .skill-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 6px 18px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .skill-pill:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .skill-pill[data-glow="silver"]:hover {
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 26px rgba(203, 213, 225, 0.28);
+    }
+
+    .skill-pill[data-glow="cream"]:hover {
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 26px rgba(245, 236, 220, 0.28);
+    }
+
+    .skill-pill[data-glow="pearl"]:hover {
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 26px rgba(226, 232, 240, 0.26);
+    }
+
+    .skill-pill[data-glow="mist"]:hover {
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 26px rgba(196, 208, 220, 0.26);
+    }
+
+    /* Glass Form Inputs */
+    .glass-input {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-input::placeholder {
+      color: rgba(255, 255, 255, 0.38);
+    }
+
+    .glass-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(245, 236, 220, 0.42);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3), 0 0 0 3px rgba(226, 232, 240, 0.18);
+    }
+
+    /* Active nav link indicator */
+    .nav-link.active {
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal Backdrop */
+    .glass-modal-backdrop {
+      background: rgba(7, 7, 12, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Accessibility: respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .liquid-blob {
+        animation: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body class="relative text-white selection:bg-[#efe6d5]/25 selection:text-white">
+  <!-- ========================================================================
+       AMBIENT LIQUID GRADIENT BACKGROUND
+       Slow-moving silver and light cream blobs behind the glass UI.
+       ======================================================================== -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="liquid-blob blob-mist"></div>
+    <div class="liquid-blob blob-silver"></div>
+    <div class="liquid-blob blob-cream"></div>
+    <div class="liquid-blob blob-champagne"></div>
+    <div class="ambient-grain"></div>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING LIQUID GLASS NAVBAR
+       Edit brand initials/name in the left link as needed.
+       ======================================================================== -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
+    <nav
+      class="liquid-nav max-w-4xl mx-auto rounded-full px-3 sm:px-5 py-2.5 flex items-center justify-between pointer-events-auto"
+      aria-label="Primary Navigation">
+      <!-- Brand / Monogram -->
+      <a href="#home" class="flex items-center gap-2.5 pl-1 pr-3 py-1 rounded-full hover:bg-white/5 transition-colors">
+        <span
+          class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-display font-semibold tracking-wider bg-gradient-to-br from-[#f5ede0]/30 via-slate-200/25 to-slate-400/20 text-[#f5ede0] border border-white/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45)]">
+          GT
+        </span>
+        <span class="font-display font-medium text-sm text-white tracking-tight">
+          Greeshma Talampally
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-1 text-sm font-medium text-white/70">
+        <a href="#home" class="nav-link active px-4 py-1.5 rounded-full hover:text-white transition-all">Home</a>
+        <a href="#about" class="nav-link px-4 py-1.5 rounded-full hover:text-white transition-all">About</a>
+        <a href="#skills" class="nav-link px-4 py-1.5 rounded-full hover:text-white transition-all">Skills</a>
+        <a href="#projects" class="nav-link px-4 py-1.5 rounded-full hover:text-white transition-all">Projects</a>
+        <a href="#contact" class="nav-link px-4 py-1.5 rounded-full hover:text-white transition-all">Contact</a>
+      </div>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button id="mobileMenuBtn" type="button" class="md:hidden glass-btn rounded-full p-2 text-white/85"
+        aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Liquid Glass Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-4xl mx-auto mt-3 liquid-glass p-3 pointer-events-auto">
+      <div class="flex flex-col gap-1 text-sm font-medium text-white/80">
+        <a href="#home"
+          class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white transition-colors">Home</a>
+        <a href="#about"
+          class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white transition-colors">About</a>
+        <a href="#skills"
+          class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white transition-colors">Skills</a>
+        <a href="#projects"
+          class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white transition-colors">Projects</a>
+        <a href="#contact"
+          class="mobile-nav-link px-4 py-2.5 rounded-2xl hover:bg-white/10 hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 space-y-24 sm:space-y-32">
+
+    <!-- ======================================================================
+         1. HERO SECTION
+         Edit your greeting badge, Name, Role, Bio, and Resume file path below.
+         ====================================================================== -->
+    <section id="home" class="pt-6 sm:pt-12">
+      <div class="liquid-glass glass-spotlight p-7 sm:p-10 lg:p-12 text-center max-w-4xl mx-auto">
+        <!-- Greeting Badge -->
+        <div
+          class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/[0.14] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] text-xs font-medium text-white/85 mb-6">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#efe6d5] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#efe6d5]"></span>
+          </span>
+          <span>Hello, I'm Greeshma • Open to Jobs &amp; Internships (15 Days or Less)</span>
+        </div>
+
+        <!-- Refined Name & Role Headline -->
+        <h1
+          class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.15] mb-5">
+          Greeshma Talampally
+          <span
+            class="block mt-2 text-lg sm:text-xl lg:text-2xl font-normal bg-gradient-to-r from-[#f5ede0] via-white to-slate-300 bg-clip-text text-transparent">
+            B.Tech CSE Graduate &bull; AI, Cloud &amp; Software Developer
+          </span>
+        </h1>
+
+        <!-- Short Bio -->
+        <p class="max-w-2xl mx-auto text-sm sm:text-[15px] text-white/65 leading-relaxed mb-8">
+          Meticulous, organized, and growth-driven Computer Science graduate from Jaya Prakash Narayan College of
+          Engineering (7.68 CGPA). Passionate about applying Python, Java, AI, cloud platforms, and data visualization
+          to build impactful real-world solutions.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5">
+          <a href="#projects" class="glass-btn glass-btn-primary rounded-full px-6 py-3 text-sm font-medium text-white">
+            <span>View Projects</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+
+          <!-- Place your PDF resume as resume.pdf in the same folder as index.html -->
+          <a href="./resume.pdf" download="Greeshma_Talampally_Resume.pdf" id="downloadResumeBtn"
+            class="glass-btn rounded-full px-6 py-3 text-sm font-medium text-white/90">
+            <svg class="w-4 h-4 text-[#efe6d5]" fill="none" stroke="currentColor" stroke-width="1.8"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Download Resume</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. ABOUT & EDUCATION SECTION
+         ====================================================================== -->
+    <section id="about" class="reveal space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#efe6d5]/85 mb-2">Background</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">About &amp; Education</h2>
+        </div>
+        <p class="text-sm text-white/55 max-w-md">
+          A snapshot of my engineering philosophy, academic foundation, and hands-on milestones.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- About Me Glass Card -->
+        <div class="lg:col-span-5 liquid-glass glass-spotlight p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/[0.14] text-xs font-medium text-white/80 mb-5">
+              <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+              About Me
+            </div>
+
+            <h3 class="font-display text-xl font-semibold text-white mb-3.5">
+              Aspiring Engineer from Narayanpet, India
+            </h3>
+
+            <div class="space-y-3.5 text-sm text-white/65 leading-relaxed">
+              <p>
+                Motivated and detail-oriented Computer Science graduate from Jaya Prakash Narayan College of Engineering
+                (7.68 CGPA) with a strong foundation in Python, SQL, Power BI, HTML, and cloud computing fundamentals.
+              </p>
+              <p>
+                Passionate about data analytics, AI, and software engineering, with hands-on academic projects in
+                machine learning, deep learning, conversational AI, and gesture-controlled robotics.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Facts Grid -->
+          <div class="grid grid-cols-2 gap-3 mt-8 pt-6 border-t border-white/10">
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+              <div class="font-display text-xl font-semibold text-[#f5ede0]">7.68</div>
+              <div class="text-xs text-white/55 mt-0.5">B.Tech (CSE) CGPA</div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+              <div class="font-display text-xl font-semibold text-slate-200">4+</div>
+              <div class="text-xs text-white/55 mt-0.5">Certifications &amp; Projects</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education & Certifications Timeline Glass Card -->
+        <div class="lg:col-span-7 liquid-glass glass-spotlight p-7 sm:p-8">
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/[0.14] text-xs font-medium text-white/80 mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#efe6d5]"></span>
+            Education Timeline
+          </div>
+
+          <ol class="relative border-l border-white/15 ml-2.5 space-y-7">
+            <!-- Timeline Item 1 -->
+            <li class="pl-7 relative">
+              <span
+                class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#efe6d5] ring-4 ring-[#efe6d5]/20 shadow-[0_0_12px_rgba(239,230,213,0.75)]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="font-display text-base sm:text-lg font-medium text-white">
+                  B.Tech in Computer Science &amp; Engineering
+                </h3>
+                <span
+                  class="px-3 py-0.5 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-[#efe6d5]">
+                  2022 – 2026
+                </span>
+              </div>
+              <p class="text-sm font-medium text-white/75 mb-1.5">Jaya Prakash Narayan College of Engineering •
+                Mahabubnagar</p>
+              <p class="text-sm text-white/55 leading-relaxed">
+                7.68 CGPA (till 8th semester) • Strong academic performance in technical subjects, AI workshops, and ICT
+                project training.
+              </p>
+            </li>
+
+            <!-- Timeline Item 2 -->
+            <li class="pl-7 relative">
+              <span
+                class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-300 ring-4 ring-slate-300/20 shadow-[0_0_12px_rgba(203,213,225,0.7)]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="font-display text-base sm:text-lg font-medium text-white">
+                  Intermediate Education
+                </h3>
+                <span
+                  class="px-3 py-0.5 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-slate-200">
+                  2020 – 2022
+                </span>
+              </div>
+              <p class="text-sm font-medium text-white/75 mb-1.5">Ignite Junior College • Hyderabad</p>
+              <p class="text-sm text-white/55 leading-relaxed">
+                Built a strong analytical foundation for computer science and engineering studies.
+              </p>
+            </li>
+
+            <!-- Timeline Item 3 -->
+            <li class="pl-7 relative">
+              <span
+                class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-slate-400/20 shadow-[0_0_12px_rgba(148,163,184,0.65)]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="font-display text-base sm:text-lg font-medium text-white">
+                  Primary / High School
+                </h3>
+                <span
+                  class="px-3 py-0.5 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-slate-300">
+                  10 CGPA
+                </span>
+              </div>
+              <p class="text-sm font-medium text-white/75 mb-1.5">Ravi Teja High School • Narayanpet</p>
+              <p class="text-sm text-white/55 leading-relaxed">
+                Graduated with a perfect 10 CGPA. Languages spoken: English (Fluent), Telugu (Fluent), Hindi (Basic).
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Certificates & Achievements Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="liquid-glass glass-spotlight p-7">
+          <h3 class="font-display text-base sm:text-lg font-semibold text-white mb-4 flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#efe6d5]"></span>
+            Certifications
+          </h3>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-2.5">
+              <span>Microsoft Azure (Cognixia &amp; MS)</span>
+              <span class="text-xs font-medium text-[#efe6d5]">AZ-100, AI-900, AI-102</span>
+            </li>
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-2.5">
+              <span>Cisco Networking (Coursera)</span>
+              <span class="text-xs font-medium text-slate-200">Cybersecurity</span>
+            </li>
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-2.5">
+              <span>Cisco Networking</span>
+              <span class="text-xs font-medium text-slate-300">Modern AI</span>
+            </li>
+            <li
+              class="flex items-center justify-between gap-3 rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-2.5">
+              <span>iStudio</span>
+              <span class="text-xs font-medium text-[#f5ede0]">Prompt Engineering</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="liquid-glass glass-spotlight p-7 flex flex-col justify-between">
+          <div>
+            <h3 class="font-display text-base sm:text-lg font-semibold text-white mb-4 flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+              Achievements &amp; Languages
+            </h3>
+            <ul class="space-y-2.5 text-sm text-white/75 mb-6">
+              <li class="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-2.5">All-Rounder Academic
+                Achievement during B.Tech (CSE)</li>
+              <li class="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-2.5">Completed Workshop on
+                Artificial Intelligence</li>
+              <li class="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-2.5">Developed a practical project
+                during ICT training</li>
+            </ul>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+            <span
+              class="px-3.5 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">English
+              (Fluent)</span>
+            <span
+              class="px-3.5 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">Telugu
+              (Fluent)</span>
+            <span
+              class="px-3.5 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">Hindi
+              (Basic)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SKILLS SECTION
+         Categorized floating glass pills with silver & light cream glow.
+         ====================================================================== -->
+    <section id="skills" class="reveal space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-slate-300/85 mb-2">Capabilities</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">Skills &amp; Technologies</h2>
+        </div>
+        <p class="text-sm text-white/55 max-w-md">
+          Tools, languages, and frameworks I use to bring ideas from concept to production.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Category 1: Technical Skills -->
+        <div class="liquid-glass glass-spotlight p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <span
+              class="w-9 h-9 rounded-2xl flex items-center justify-center bg-[#efe6d5]/10 border border-[#efe6d5]/25 text-[#efe6d5]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="font-display text-base sm:text-lg font-semibold text-white">Programming &amp; Web</h3>
+              <p class="text-xs text-white/50">Core languages &amp; databases</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="cream">Python Programming</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="cream">Java Programming</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="cream">HTML</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="cream">SQL</span>
+          </div>
+        </div>
+
+        <!-- Category 2: AI & Data Visualization -->
+        <div class="liquid-glass glass-spotlight p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <span
+              class="w-9 h-9 rounded-2xl flex items-center justify-center bg-slate-300/12 border border-slate-300/25 text-slate-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="font-display text-base sm:text-lg font-semibold text-white">AI &amp; Data Visualization</h3>
+              <p class="text-xs text-white/50">Generative AI &amp; analytics</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="silver">Prompt Engineering</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="silver">Generative AI</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="silver">Power BI</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="silver">Data Analytics</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="silver">Excel</span>
+          </div>
+        </div>
+
+        <!-- Category 3: Cloud & Security -->
+        <div class="liquid-glass glass-spotlight p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <span
+              class="w-9 h-9 rounded-2xl flex items-center justify-center bg-slate-200/10 border border-slate-200/25 text-slate-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="font-display text-base sm:text-lg font-semibold text-white">Cloud &amp; Cybersecurity</h3>
+              <p class="text-xs text-white/50">Infrastructure &amp; networking</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="pearl">Microsoft Azure</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="pearl">AWS</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="pearl">Google Cloud</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="pearl">Cybersecurity</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="pearl">Networking</span>
+          </div>
+        </div>
+
+        <!-- Category 4: Soft Skills & Interests -->
+        <div class="liquid-glass glass-spotlight p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <span
+              class="w-9 h-9 rounded-2xl flex items-center justify-center bg-[#f5ede0]/10 border border-[#f5ede0]/25 text-[#f5ede0]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </span>
+            <div>
+              <h3 class="font-display text-base sm:text-lg font-semibold text-white">Soft Skills &amp; Strengths</h3>
+              <p class="text-xs text-white/50">Collaboration &amp; leadership</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="mist">Work Ethics</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="mist">Quick Learning</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="mist">Adaptability</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="mist">Decision Making</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="mist">Problem Solving</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="mist">Leadership</span>
+            <span class="skill-pill rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white/90"
+              data-glow="mist">Team Collaboration</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PROJECTS SECTION
+         Featured project (JobShield) + 4 academic/personal projects.
+         Swap placeholder preview blocks with screenshots when ready.
+         ====================================================================== -->
+    <section id="projects" class="reveal space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-[#efe6d5]/85 mb-2">Selected Work</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">Featured Projects</h2>
+        </div>
+        <p class="text-sm text-white/55 max-w-md">
+          Hands-on projects spanning AI-powered security, web applications, deep learning, conversational AI, and
+          gesture-controlled robotics.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- ==================== FEATURED PROJECT CARD: JOBSHIELD ==================== -->
+        <article class="liquid-glass glass-spotlight p-5 sm:p-6 md:col-span-2 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center group">
+          <!-- Visual Preview Banner -->
+          <div
+            class="lg:col-span-5 relative h-52 sm:h-60 lg:h-full min-h-[210px] rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-br from-[#efe6d5]/20 via-slate-300/15 to-slate-900/80 flex items-center justify-center">
+            <div
+              class="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(239,230,213,0.3),transparent_60%)]">
+            </div>
+            <div class="relative text-center px-5">
+              <div
+                class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
+                <svg class="w-7 h-7 text-[#f5ede0]" fill="none" stroke="currentColor" stroke-width="1.8"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <span
+                class="inline-block px-3 py-1 rounded-full text-[11px] font-medium tracking-wide uppercase bg-white/[0.08] border border-white/15 text-[#efe6d5] mb-1.5">
+                Featured &bull; Trust Score 0–100
+              </span>
+              <p class="text-xs text-white/65">Real-Time Recruitment Scam Detector</p>
+            </div>
+            <button type="button" data-project="0"
+              class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+              Quick View
+            </button>
+          </div>
+
+          <!-- Project Details -->
+          <div class="lg:col-span-7 flex flex-col justify-between h-full">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-xs font-medium text-[#efe6d5] mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#efe6d5]"></span>
+                Featured Full-Stack AI Project
+              </div>
+
+              <h3 class="font-display text-lg sm:text-xl font-semibold text-white mb-2.5">
+                JobShield – AI-Powered Recruitment Scam &amp; Fake Job Detector
+              </h3>
+              <p class="text-sm text-white/65 leading-relaxed mb-5">
+                Full-stack web application built with Python (FastAPI), JavaScript, and Google Gemini API that analyzes job postings and recruiter links in real time to detect recruitment scams, generating a 0–100 Trust Score and red-flag breakdown.
+              </p>
+
+              <!-- Tech Stack Badges -->
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">Python</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">FastAPI</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">Gemini AI</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">JavaScript</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">REST API</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+              <a href="https://jobshield-on64.onrender.com" target="_blank" rel="noopener noreferrer"
+                class="glass-btn glass-btn-primary rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium text-white">
+                <span>Live Demo</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14" />
+                </svg>
+              </a>
+              <a href="https://github.com/GreeshmaTply/jobshield" target="_blank" rel="noopener noreferrer"
+                class="glass-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium text-white/90"
+                aria-label="JobShield GitHub Code">
+                <svg class="w-4 h-4 text-slate-200" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub Code</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== PROJECT CARD 1 ==================== -->
+        <article class="liquid-glass glass-spotlight p-5 flex flex-col justify-between group">
+          <div>
+            <!-- Image Placeholder -->
+            <div
+              class="relative h-48 rounded-2xl overflow-hidden border border-white/15 mb-5 bg-gradient-to-br from-slate-300/20 via-[#efe6d5]/15 to-slate-900/80 flex items-center justify-center">
+              <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(239,230,213,0.28),transparent_60%)]">
+              </div>
+              <div class="relative text-center px-4">
+                <div
+                  class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
+                  <svg class="w-6 h-6 text-[#f5ede0]" fill="none" stroke="currentColor" stroke-width="1.8"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium tracking-wide uppercase text-white/70">Web App &bull; Real-Time
+                  WPM</span>
+              </div>
+              <button type="button" data-project="1"
+                class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                Quick View
+              </button>
+            </div>
+
+            <h3 class="font-display text-lg sm:text-xl font-semibold text-white mb-2">
+              Fast Finger Trials
+            </h3>
+            <p class="text-sm text-white/60 leading-relaxed mb-5">
+              Web-based application measuring typing speed and accuracy in real time, tracking progress, highlighting
+              errors, and computing Words Per Minute (WPM) on the fly.
+            </p>
+
+            <!-- Tech Stack Tags -->
+            <div class="flex flex-wrap gap-2 mb-1">
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">HTML</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">CSS</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">JavaScript</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">Real-Time
+                Analytics</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== PROJECT CARD 2 ==================== -->
+        <article class="liquid-glass glass-spotlight p-5 flex flex-col justify-between group">
+          <div>
+            <!-- Image Placeholder -->
+            <div
+              class="relative h-48 rounded-2xl overflow-hidden border border-white/15 mb-5 bg-gradient-to-br from-slate-200/20 via-slate-400/15 to-slate-900/80 flex items-center justify-center">
+              <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(203,213,225,0.28),transparent_60%)]">
+              </div>
+              <div class="relative text-center px-4">
+                <div
+                  class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
+                  <svg class="w-6 h-6 text-slate-200" fill="none" stroke="currentColor" stroke-width="1.8"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium tracking-wide uppercase text-white/70">Deep Learning &bull; Healthcare
+                  AI</span>
+              </div>
+              <button type="button" data-project="2"
+                class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                Quick View
+              </button>
+            </div>
+
+            <h3 class="font-display text-lg sm:text-xl font-semibold text-white mb-2">
+              Glaucoma Detection using CNN
+            </h3>
+            <p class="text-sm text-white/60 leading-relaxed mb-5">
+              Deep learning model built with Convolutional Neural Networks (CNN) to analyze retinal fundus images and
+              detect optic nerve damage patterns for faster early diagnosis.
+            </p>
+
+            <!-- Tech Stack Tags -->
+            <div class="flex flex-wrap gap-2 mb-1">
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">Python</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">CNN
+                / Deep Learning</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">Computer
+                Vision</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== PROJECT CARD 3 ==================== -->
+        <article class="liquid-glass glass-spotlight p-5 flex flex-col justify-between group">
+          <div>
+            <!-- Image Placeholder -->
+            <div
+              class="relative h-48 rounded-2xl overflow-hidden border border-white/15 mb-5 bg-gradient-to-br from-[#efe6d5]/20 via-slate-300/15 to-slate-900/80 flex items-center justify-center">
+              <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,rgba(245,236,220,0.28),transparent_60%)]">
+              </div>
+              <div class="relative text-center px-4">
+                <div
+                  class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
+                  <svg class="w-6 h-6 text-[#f5ede0]" fill="none" stroke="currentColor" stroke-width="1.8"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium tracking-wide uppercase text-white/70">Conversational AI &bull;
+                  Avatar</span>
+              </div>
+              <button type="button" data-project="3"
+                class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                Quick View
+              </button>
+            </div>
+
+            <h3 class="font-display text-lg sm:text-xl font-semibold text-white mb-2">
+              AI Avatar
+            </h3>
+            <p class="text-sm text-white/60 leading-relaxed mb-5">
+              Interactive conversational AI avatar supporting voice and text input, combining speech recognition,
+              language models, and text-to-speech with synchronized lip movements.
+            </p>
+
+            <!-- Tech Stack Tags -->
+            <div class="flex flex-wrap gap-2 mb-1">
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">Python</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">Speech
+                Recognition</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">LLMs
+                &amp; TTS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== PROJECT CARD 4 ==================== -->
+        <article class="liquid-glass glass-spotlight p-5 flex flex-col justify-between group">
+          <div>
+            <!-- Image Placeholder -->
+            <div
+              class="relative h-48 rounded-2xl overflow-hidden border border-white/15 mb-5 bg-gradient-to-br from-slate-300/20 via-stone-300/15 to-slate-900/80 flex items-center justify-center">
+              <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_60%_35%,rgba(226,232,240,0.26),transparent_60%)]">
+              </div>
+              <div class="relative text-center px-4">
+                <div
+                  class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
+                  <svg class="w-6 h-6 text-slate-200" fill="none" stroke="currentColor" stroke-width="1.8"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium tracking-wide uppercase text-white/70">Embedded &bull; Gesture
+                  Control</span>
+              </div>
+              <button type="button" data-project="4"
+                class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                Quick View
+              </button>
+            </div>
+
+            <h3 class="font-display text-lg sm:text-xl font-semibold text-white mb-2">
+              Hand Gesture Control Car with Robotic Hand
+            </h3>
+            <p class="text-sm text-white/60 leading-relaxed mb-5">
+              Motion-controlled remote vehicle paired with an onboard robotic hand, allowing intuitive piloting and
+              object manipulation through natural hand movements.
+            </p>
+
+            <!-- Tech Stack Tags -->
+            <div class="flex flex-wrap gap-2 mb-1">
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">Gesture
+                Control</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">Robotics</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/80">Embedded
+                Systems</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CONTACT SECTION
+         Replace YOUR_FORMSPREE_ID in the form action URL and update your
+         GitHub and Naukri profile links.
+         ====================================================================== -->
+    <section id="contact" class="reveal space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-slate-300/85 mb-2">Get In Touch</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">Let's Connect</h2>
+        </div>
+        <p class="text-sm text-white/55 max-w-md">
+          Have a project, role, or collaboration in mind? Send a message or reach out directly.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Info + Social Icon Pills -->
+        <div class="lg:col-span-5 liquid-glass glass-spotlight p-7 sm:p-8 flex flex-col justify-between gap-8">
+          <div>
+            <h3 class="font-display text-xl font-semibold text-white mb-3">
+              Start a conversation
+            </h3>
+            <p class="text-sm text-white/60 leading-relaxed mb-6">
+              I'm always happy to chat about software engineering, AI projects, and new opportunities. Expect a reply
+              within 24–48 hours.
+            </p>
+
+            <div class="space-y-3 text-sm text-white/75">
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-8 h-8 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#efe6d5]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </span>
+                <span>Hyderabad / Narayanpet, India (Open to Remote)</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-8 h-8 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-slate-200">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </span>
+                <span>talampallygreeshma@gmail.com</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span
+                  class="w-8 h-8 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#efe6d5]">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </span>
+                <span>+91 7330807484</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Icon Pills (Update GitHub & Naukri URLs with your profile links) -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-white/45 mb-3">Find me online</p>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://github.com/GreeshmaTply" target="_blank" rel="noopener noreferrer"
+                class="glass-btn rounded-full px-4 py-2.5 text-sm font-medium text-white/90">
+                <svg class="w-4 h-4 text-slate-200" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a href="https://www.naukri.com/mnjuser/profile?id=&altresid" target="_blank" rel="noopener noreferrer"
+                class="glass-btn rounded-full px-4 py-2.5 text-sm font-medium text-white/90">
+                <svg class="w-4 h-4 text-[#efe6d5]" fill="none" stroke="currentColor" stroke-width="1.8"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Naukri</span>
+              </a>
+
+              <a href="mailto:talampallygreeshma@gmail.com"
+                class="glass-btn rounded-full px-4 py-2.5 text-sm font-medium text-white/90">
+                <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.8"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Email</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Formspree-Ready Glassmorphic Contact Form -->
+        <div class="lg:col-span-7 liquid-glass glass-spotlight p-7 sm:p-8">
+          <!-- Replace YOUR_FORMSPREE_ID with your actual Formspree endpoint ID -->
+          <form id="contactForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-white/65 mb-2">
+                  Your Name
+                </label>
+                <input id="name" name="name" type="text" required placeholder="Alex Rivera"
+                  class="glass-input w-full rounded-2xl px-4 py-3 text-sm" />
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-white/65 mb-2">
+                  Email Address
+                </label>
+                <input id="email" name="email" type="email" required placeholder="alex@company.com"
+                  class="glass-input w-full rounded-2xl px-4 py-3 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-white/65 mb-2">
+                Subject
+              </label>
+              <input id="subject" name="subject" type="text" required placeholder="Project inquiry / Collaboration"
+                class="glass-input w-full rounded-2xl px-4 py-3 text-sm" />
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-white/65 mb-2">
+                Message
+              </label>
+              <textarea id="message" name="message" rows="4" required
+                placeholder="Tell me a bit about what you're building..."
+                class="glass-input w-full rounded-2xl px-4 py-3 text-sm resize-none"></textarea>
+            </div>
+
+            <!-- Anti-spam honeypot field for Formspree -->
+            <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <p id="formStatus" class="text-xs sm:text-sm text-white/55" role="status" aria-live="polite"></p>
+              <button type="submit" id="submitBtn"
+                class="glass-btn glass-btn-primary rounded-full px-7 py-3 text-sm font-semibold text-white ml-auto">
+                <span>Send Message</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+    <div
+      class="liquid-glass px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-white/55">
+      <p>&copy; <span id="currentYear"></span> Greeshma Talampally. Crafted with Liquid Glass.</p>
+      <a href="#home" class="glass-btn rounded-full px-4 py-1.5 text-xs font-medium text-white/80">
+        Back to top ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       LIQUID GLASS PROJECT QUICK-VIEW MODAL
+       Showcases translucent glass modal styling and easy project inspection.
+       ======================================================================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 glass-modal-backdrop"
+    role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="liquid-glass glass-spotlight w-full max-w-xl p-6 sm:p-8 relative animate-[fadeIn_0.2s_ease-out]">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modalEyebrow" class="text-xs font-medium uppercase tracking-widest text-[#efe6d5]/85">Project
+            Details</span>
+          <h3 id="modalTitle" class="font-display text-xl font-semibold text-white mt-1"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="glass-btn rounded-full p-2 text-white/80"
+          aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="modalDescription" class="text-sm sm:text-base text-white/70 leading-relaxed mb-5"></p>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-white/45 mb-2.5">Architecture &amp; Stack</p>
+        <div id="modalTags" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="modalActions" class="hidden flex-wrap items-center gap-3 pt-4 mt-6 border-t border-white/10">
+        <a id="modalDemoLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="glass-btn glass-btn-primary rounded-full px-5 py-2.5 text-sm font-medium text-white">
+          Live Demo ↗
+        </a>
+        <a id="modalGithubLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="glass-btn rounded-full px-5 py-2.5 text-sm font-medium text-white/90">
+          GitHub Code
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT (Interactive Specular Light, Nav, Modal & Formspree)
+       ======================================================================== -->
+  <script>
+    (function () {
+      // 1. Dynamic footer year
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // 2. Click-Bounce Micro-Interaction on Every Button, Nav Link & Pill
+      const bounceTargets = document.querySelectorAll('.glass-btn, .nav-link, .mobile-nav-link, .skill-pill');
+      bounceTargets.forEach((el) => {
+        el.addEventListener('click', () => {
+          el.classList.remove('is-bouncing');
+          void el.offsetWidth; // Restart animation on rapid clicks
+          el.classList.add('is-bouncing');
+        });
+        el.addEventListener('animationend', () => {
+          el.classList.remove('is-bouncing');
+        });
+      });
+
+      // 3. Interactive Mouse-Tracking Specular Spotlight on Glass Cards
+      const spotlightCards = document.querySelectorAll('.glass-spotlight');
+      spotlightCards.forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+      });
+
+      // 3. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        menuIconOpen.classList.toggle('hidden', open);
+        menuIconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        setMobileMenu(!isOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // 4. Scrollspy for Active Navbar Link
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const navObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+
+      sections.forEach((sec) => navObserver.observe(sec));
+
+      // 5. Section Scroll Reveal
+      const revealEls = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // 6. Project Quick-View Modal Data (Keep in sync with Project Cards above)
+      const projectsData = [
+        {
+          eyebrow: 'Featured Project • Full-Stack AI Security',
+          title: 'JobShield – AI-Powered Recruitment Scam & Fake Job Detector',
+          description:
+            'Full-stack web application built with Python (FastAPI), JavaScript, and Google Gemini API that analyzes job postings and recruiter links in real time to detect recruitment scams, generating a 0–100 Trust Score and red-flag breakdown.',
+          tags: ['Python', 'FastAPI', 'Gemini AI', 'JavaScript', 'REST API'],
+          demo: 'https://jobshield-on64.onrender.com',
+          github: 'https://github.com/GreeshmaTply/jobshield',
+        },
+        {
+          eyebrow: 'Project 01 • Web Application',
+          title: 'Fast Finger Trials',
+          description:
+            'A real-time web application that measures typing speed and accuracy. Users type through random passages while the app tracks progress, highlights errors, and computes Words Per Minute (WPM) and accuracy dynamically.',
+          tags: ['HTML', 'CSS', 'JavaScript', 'Real-Time WPM'],
+        },
+        {
+          eyebrow: "Project 02 • Nov '25 – Apr '26 • Deep Learning",
+          title: 'Glaucoma Detection using CNN',
+          description:
+            'A deep learning system built with Convolutional Neural Networks (CNN) to detect glaucoma from retinal fundus images, identifying patterns of optic nerve damage to assist with early screening and faster diagnosis.',
+          tags: ['Python', 'CNN', 'Deep Learning', 'Computer Vision'],
+        },
+        {
+          eyebrow: "Project 03 • Jan '26 – Feb '26 • Conversational AI",
+          title: 'AI Avatar',
+          description:
+            'An interactive AI avatar enabling natural conversations via voice or text. Combines speech recognition, language models, and text-to-speech synthesis with synchronized lip movement animations.',
+          tags: ['Python', 'Speech Recognition', 'Language Models', 'Text-to-Speech'],
+        },
+        {
+          eyebrow: "Project 04 • Mar '25 – Jun '25 • Robotics",
+          title: 'Hand Gesture Control Car with Robotic Hand',
+          description:
+            'A remote-controlled vehicle integrated with an onboard robotic hand. Instead of traditional joysticks or buttons, the user steers the car and operates the robotic arm using natural hand gestures.',
+          tags: ['Gesture Control', 'Robotics', 'Embedded Systems', 'Hardware'],
+        },
+      ];
+
+      const modal = document.getElementById('projectModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalEyebrow = document.getElementById('modalEyebrow');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDescription = document.getElementById('modalDescription');
+      const modalTags = document.getElementById('modalTags');
+      const modalActions = document.getElementById('modalActions');
+      const modalDemoLink = document.getElementById('modalDemoLink');
+      const modalGithubLink = document.getElementById('modalGithubLink');
+
+      function openProjectModal(index) {
+        const item = projectsData[index];
+        if (!item) return;
+
+        modalEyebrow.textContent = item.eyebrow;
+        modalTitle.textContent = item.title;
+        modalDescription.textContent = item.description;
+
+        if (item.demo && item.github) {
+          modalDemoLink.href = item.demo;
+          modalGithubLink.href = item.github;
+          modalActions.classList.remove('hidden');
+          modalActions.classList.add('flex');
+        } else {
+          modalActions.classList.add('hidden');
+          modalActions.classList.remove('flex');
+        }
+
+        modalTags.innerHTML = '';
+        item.tags.forEach((tag) => {
+          const span = document.createElement('span');
+          span.className = 'px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85';
+          span.textContent = tag;
+          modalTags.appendChild(span);
+        });
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        closeModalBtn.focus();
+      }
+
+      function closeProjectModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.project-modal-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openProjectModal(Number(btn.dataset.project));
+        });
+      });
+
+      closeModalBtn.addEventListener('click', closeProjectModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeProjectModal();
+        }
+      });
+
+      // 7. Formspree AJAX Contact Submission with Clear Feedback
+      const contactForm = document.getElementById('contactForm');
+      const formStatus = document.getElementById('formStatus');
+      const submitBtn = document.getElementById('submitBtn');
+
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const actionUrl = contactForm.getAttribute('action');
+
+        if (actionUrl.includes('YOUR_FORMSPREE_ID')) {
+          formStatus.textContent = 'Demo mode: replace YOUR_FORMSPREE_ID in the form action to enable live delivery.';
+          formStatus.className = 'text-xs sm:text-sm text-[#efe6d5]';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-70');
+        formStatus.textContent = 'Sending message...';
+        formStatus.className = 'text-xs sm:text-sm text-white/70';
+
+        try {
+          const response = await fetch(actionUrl, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: { Accept: 'application/json' },
+          });
+
+          if (response.ok) {
+            formStatus.textContent = 'Message sent! Thanks for reaching out.';
+            formStatus.className = 'text-xs sm:text-sm text-emerald-300';
+            contactForm.reset();
+          } else {
+            formStatus.textContent = 'Something went wrong. Please email me directly instead.';
+            formStatus.className = 'text-xs sm:text-sm text-rose-300';
+          }
+        } catch (err) {
+          formStatus.textContent = 'Network error. Please check your connection or email me directly.';
+          formStatus.className = 'text-xs sm:text-sm text-rose-300';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-70');
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
