@@ -914,8 +914,8 @@
 
     <!-- ======================================================================
          4. PROJECTS SECTION
-         Featured project (JobShield) + 4 academic/personal projects.
-         Swap placeholder preview blocks with screenshots when ready.
+         2 featured full-stack AI projects (JobShield & ClipSync-Live) +
+         4 academic/personal projects. Swap placeholder previews when ready.
          ====================================================================== -->
     <section id="projects" class="reveal space-y-10">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-1">
@@ -924,90 +924,171 @@
           <h2 class="font-display text-2xl sm:text-3xl font-semibold text-white">Featured Projects</h2>
         </div>
         <p class="text-sm text-white/55 max-w-md">
-          Hands-on projects spanning AI-powered security, web applications, deep learning, conversational AI, and
-          gesture-controlled robotics.
+          Hands-on projects spanning AI-powered security, real-time study assistants, web applications, deep learning,
+          conversational AI, and gesture-controlled robotics.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- ==================== FEATURED PROJECT CARD: JOBSHIELD ==================== -->
-        <article class="liquid-glass glass-spotlight p-5 sm:p-6 md:col-span-2 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center group">
-          <!-- Visual Preview Banner -->
-          <div
-            class="lg:col-span-5 relative h-52 sm:h-60 lg:h-full min-h-[210px] rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-br from-[#efe6d5]/20 via-slate-300/15 to-slate-900/80 flex items-center justify-center">
+        <!-- ==================== FEATURED PROJECT 1: JOBSHIELD ==================== -->
+        <article class="liquid-glass glass-spotlight p-5 flex flex-col justify-between group">
+          <div>
+            <!-- Visual Preview Banner -->
             <div
-              class="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(239,230,213,0.3),transparent_60%)]">
-            </div>
-            <div class="relative text-center px-5">
+              class="relative h-48 rounded-2xl overflow-hidden border border-white/15 mb-5 bg-gradient-to-br from-[#efe6d5]/20 via-slate-300/15 to-slate-900/80 flex items-center justify-center">
               <div
-                class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
-                <svg class="w-7 h-7 text-[#f5ede0]" fill="none" stroke="currentColor" stroke-width="1.8"
-                  viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
+                class="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(239,230,213,0.3),transparent_60%)]">
               </div>
-              <span
-                class="inline-block px-3 py-1 rounded-full text-[11px] font-medium tracking-wide uppercase bg-white/[0.08] border border-white/15 text-[#efe6d5] mb-1.5">
-                Featured &bull; Trust Score 0–100
-              </span>
-              <p class="text-xs text-white/65">Real-Time Recruitment Scam Detector</p>
+              <div class="relative text-center px-4">
+                <div
+                  class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
+                  <svg class="w-6 h-6 text-[#f5ede0]" fill="none" stroke="currentColor" stroke-width="1.8"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium tracking-wide uppercase text-white/75">Featured &bull; Trust Score
+                  0–100</span>
+              </div>
+              <button type="button" data-project="0"
+                class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                Quick View
+              </button>
             </div>
-            <button type="button" data-project="0"
-              class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
-              Quick View
-            </button>
+
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[11px] font-medium text-[#efe6d5] mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#efe6d5]"></span>
+              Featured Full-Stack AI Project
+            </div>
+
+            <h3 class="font-display text-lg sm:text-xl font-semibold text-white mb-2">
+              JobShield – AI-Powered Recruitment Scam &amp; Fake Job Detector
+            </h3>
+            <p class="text-sm text-white/60 leading-relaxed mb-5">
+              Full-stack web application built with Python (FastAPI), JavaScript, and Google Gemini API that analyzes job
+              postings and recruiter links in real time to detect recruitment scams, generating a 0–100 Trust Score and
+              red-flag breakdown.
+            </p>
+
+            <!-- Tech Stack Badges -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">Python</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">FastAPI</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">Gemini
+                AI</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">JavaScript</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">REST
+                API</span>
+            </div>
           </div>
 
-          <!-- Project Details -->
-          <div class="lg:col-span-7 flex flex-col justify-between h-full">
-            <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-xs font-medium text-[#efe6d5] mb-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#efe6d5]"></span>
-                Featured Full-Stack AI Project
-              </div>
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+            <a href="https://jobshield-on64.onrender.com" target="_blank" rel="noopener noreferrer"
+              class="glass-btn glass-btn-primary rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium text-white">
+              <span>Live Demo</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14" />
+              </svg>
+            </a>
+            <a href="https://github.com/GreeshmaTply/jobshield" target="_blank" rel="noopener noreferrer"
+              class="glass-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium text-white/90"
+              aria-label="JobShield GitHub Code">
+              <svg class="w-4 h-4 text-slate-200" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub Code</span>
+            </a>
+          </div>
+        </article>
 
-              <h3 class="font-display text-lg sm:text-xl font-semibold text-white mb-2.5">
-                JobShield – AI-Powered Recruitment Scam &amp; Fake Job Detector
-              </h3>
-              <p class="text-sm text-white/65 leading-relaxed mb-5">
-                Full-stack web application built with Python (FastAPI), JavaScript, and Google Gemini API that analyzes job postings and recruiter links in real time to detect recruitment scams, generating a 0–100 Trust Score and red-flag breakdown.
-              </p>
-
-              <!-- Tech Stack Badges -->
-              <div class="flex flex-wrap gap-2 mb-6">
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">Python</span>
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">FastAPI</span>
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">Gemini AI</span>
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">JavaScript</span>
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">REST API</span>
+        <!-- ==================== FEATURED PROJECT 2: CLIPSYNC-LIVE ==================== -->
+        <article class="liquid-glass glass-spotlight p-5 flex flex-col justify-between group">
+          <div>
+            <!-- Visual Preview Banner -->
+            <div
+              class="relative h-48 rounded-2xl overflow-hidden border border-white/15 mb-5 bg-gradient-to-br from-slate-200/20 via-[#efe6d5]/15 to-slate-900/80 flex items-center justify-center">
+              <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(226,232,240,0.28),transparent_60%)]">
               </div>
+              <div class="relative text-center px-4">
+                <div
+                  class="w-12 h-12 mx-auto mb-2.5 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]">
+                  <svg class="w-6 h-6 text-slate-200" fill="none" stroke="currentColor" stroke-width="1.8"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-medium tracking-wide uppercase text-white/75">Featured &bull; SSE Streaming &amp;
+                  8+ Languages</span>
+              </div>
+              <button type="button" data-project="1"
+                class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                Quick View
+              </button>
             </div>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
-              <a href="https://jobshield-on64.onrender.com" target="_blank" rel="noopener noreferrer"
-                class="glass-btn glass-btn-primary rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium text-white">
-                <span>Live Demo</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14" />
-                </svg>
-              </a>
-              <a href="https://github.com/GreeshmaTply/jobshield" target="_blank" rel="noopener noreferrer"
-                class="glass-btn rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium text-white/90"
-                aria-label="JobShield GitHub Code">
-                <svg class="w-4 h-4 text-slate-200" fill="currentColor" viewBox="0 0 24 24">
-                  <path fill-rule="evenodd" clip-rule="evenodd"
-                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                </svg>
-                <span>GitHub Code</span>
-              </a>
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[11px] font-medium text-slate-200 mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-200"></span>
+              Featured Full-Stack AI Project
             </div>
+
+            <h3 class="font-display text-lg sm:text-xl font-semibold text-white mb-2">
+              ClipSync-Live — AI Video Lecture Analyzer &amp; Multi-Language Study Assistant
+            </h3>
+            <p class="text-sm text-white/60 leading-relaxed mb-5">
+              Real-time study assistant that streams structured, timestamped notes in 8+ languages (including Romanized
+              Telugu and Bilingual modes) from YouTube lectures using Server-Sent Events (SSE). Features interactive
+              <code>[MM:SS]</code> click-to-seek video synchronization, contextual &ldquo;Chat with Video&rdquo; Q&amp;A,
+              an automated 5-question revision quiz generator, and Markdown export.
+            </p>
+
+            <!-- Tech Stack Tags -->
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">Python</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">FastAPI</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">Google
+                Gemini API</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">YouTube
+                IFrame API</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">SSE</span>
+              <span
+                class="px-3 py-1 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-white/85">HTML/CSS/JS</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons & Local Demo Badge -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+            <a href="https://github.com/GreeshmaTply/clipsync-live" target="_blank" rel="noopener noreferrer"
+              class="glass-btn glass-btn-primary rounded-full px-5 py-2.5 text-xs sm:text-sm font-medium text-white"
+              aria-label="ClipSync-Live GitHub Repository">
+              <svg class="w-4 h-4 text-[#f5ede0]" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub Code</span>
+            </a>
+            <span
+              class="px-3 py-1 rounded-full text-[11px] font-medium bg-white/[0.05] border border-white/15 text-white/65">
+              Source / Local Demo
+            </span>
           </div>
         </article>
 
@@ -1031,7 +1112,7 @@
                 <span class="text-xs font-medium tracking-wide uppercase text-white/70">Web App &bull; Real-Time
                   WPM</span>
               </div>
-              <button type="button" data-project="1"
+              <button type="button" data-project="2"
                 class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                 Quick View
               </button>
@@ -1082,7 +1163,7 @@
                 <span class="text-xs font-medium tracking-wide uppercase text-white/70">Deep Learning &bull; Healthcare
                   AI</span>
               </div>
-              <button type="button" data-project="2"
+              <button type="button" data-project="3"
                 class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                 Quick View
               </button>
@@ -1131,7 +1212,7 @@
                 <span class="text-xs font-medium tracking-wide uppercase text-white/70">Conversational AI &bull;
                   Avatar</span>
               </div>
-              <button type="button" data-project="3"
+              <button type="button" data-project="4"
                 class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                 Quick View
               </button>
@@ -1180,7 +1261,7 @@
                 <span class="text-xs font-medium tracking-wide uppercase text-white/70">Embedded &bull; Gesture
                   Control</span>
               </div>
-              <button type="button" data-project="4"
+              <button type="button" data-project="5"
                 class="project-modal-trigger absolute top-3 right-3 glass-btn rounded-full px-3 py-1 text-xs font-medium text-white/90 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                 Quick View
               </button>
@@ -1524,6 +1605,14 @@
           github: 'https://github.com/GreeshmaTply/jobshield',
         },
         {
+          eyebrow: 'Featured Project • Full-Stack AI Study Assistant (Source / Local Demo)',
+          title: 'ClipSync-Live — AI Video Lecture Analyzer & Multi-Language Study Assistant',
+          description:
+            'Real-time study assistant that streams structured, timestamped notes in 8+ languages (including Romanized Telugu and Bilingual modes) from YouTube lectures using Server-Sent Events (SSE). Features interactive [MM:SS] click-to-seek video synchronization, contextual "Chat with Video" Q&A, an automated 5-question revision quiz generator, and Markdown export.',
+          tags: ['Python', 'FastAPI', 'Google Gemini API', 'YouTube IFrame API', 'SSE', 'HTML/CSS/JS'],
+          github: 'https://github.com/GreeshmaTply/clipsync-live',
+        },
+        {
           eyebrow: 'Project 01 • Web Application',
           title: 'Fast Finger Trials',
           description:
@@ -1571,9 +1660,11 @@
         modalTitle.textContent = item.title;
         modalDescription.textContent = item.description;
 
-        if (item.demo && item.github) {
-          modalDemoLink.href = item.demo;
-          modalGithubLink.href = item.github;
+        if (item.demo || item.github) {
+          modalDemoLink.classList.toggle('hidden', !item.demo);
+          modalGithubLink.classList.toggle('hidden', !item.github);
+          if (item.demo) modalDemoLink.href = item.demo;
+          if (item.github) modalGithubLink.href = item.github;
           modalActions.classList.remove('hidden');
           modalActions.classList.add('flex');
         } else {
